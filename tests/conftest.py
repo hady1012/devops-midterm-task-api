@@ -4,13 +4,13 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
-from app.database import Base, get_db
+from app.database import get_db
 from app.main import app
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
     engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
-    Base.metadata.create_all(bind=engine)
+    monkeypatch.setattr("app.main.engine", engine)
     session_factory = sessionmaker(bind=engine, expire_on_commit=False)
     def override_get_db():
         with session_factory() as session:
