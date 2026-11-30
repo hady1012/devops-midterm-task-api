@@ -1,0 +1,39 @@
+# Task API + PostgreSQL.
+# Credentials come from a local, uncommitted .env file (see .env.example).
+# The defaults below exist only so the stack starts in CI / on a fresh clone.
+name: task-api
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-taskuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-taskdb}
+    volumes:
+      # Named volume: data survives `docker compose down` / `up`
+      # (only `docker compose down -v` deletes it).
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build: .
+    image: task-api:local
+    restart: unless-stopped
+    environment:
+      # Inside Compose the DB host is the service name "db", not localhost.
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-taskuser}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-taskdb}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

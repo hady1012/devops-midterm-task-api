@@ -1,0 +1,27 @@
+# Keep the build context small and free of secrets / local state.
+.git
+.github
+.gitignore
+.venv
+venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+.env.*
+*.db
+*.sqlite3
+*.db-journal
+data/
+tests/
+docs/
+evidence/
+scripts/
+compose.yaml
+Dockerfile
+.dockerignore
+*.md
+requirements-dev.txt
+.DS_Store
