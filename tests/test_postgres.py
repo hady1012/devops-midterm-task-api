@@ -3,12 +3,17 @@
 Skipped unless TEST_DATABASE_URL is set, e.g.:
     TEST_DATABASE_URL=postgresql+psycopg://taskuser:change-me@localhost:5432/taskdb
 CI runs them against a PostgreSQL service container.
+
+Isolation: each test runs in its own temporary schema (test_<random hex>), selected
+via the connection's search_path. Only that schema is created and dropped, so
+existing tables in the target database (e.g. public.tasks) are never touched.
 """
 import os
+import uuid
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import sessionmaker
 
 from app.database import Base, get_db
@@ -22,15 +27,36 @@ pytestmark = pytest.mark.skipif(
 )
 
 
+def _schema_engine(schema):
+    """Engine whose connections only see the given schema."""
+    return create_engine(
+        TEST_DATABASE_URL,
+        pool_pre_ping=True,
+        connect_args={"options": f"-csearch_path={schema}"},
+    )
+
+
 @pytest.fixture
-def pg_engine():
-    engine = create_engine(TEST_DATABASE_URL, pool_pre_ping=True)
-    Base.metadata.drop_all(bind=engine)
-    Base.metadata.create_all(bind=engine)
+def pg_schema():
+    schema = f"test_{uuid.uuid4().hex}"
+    admin = create_engine(TEST_DATABASE_URL)
+    with admin.begin() as conn:
+        conn.execute(text(f'CREATE SCHEMA "{schema}"'))
     try:
+        yield schema
+    finally:
+        with admin.begin() as conn:
+            conn.execute(text(f'DROP SCHEMA IF EXISTS "{schema}" CASCADE'))
+        admin.dispose()
+
+
+@pytest.fixture
+def pg_engine(pg_schema):
+    engine = _schema_engine(pg_schema)
+    try:
+        Base.metadata.create_all(bind=engine)
         yield engine
     finally:
-        Base.metadata.drop_all(bind=engine)
         engine.dispose()
 
 
@@ -51,8 +77,10 @@ def pg_client(pg_engine, monkeypatch):
         app.dependency_overrides.clear()
 
 
-def test_postgres_dialect_in_use(pg_engine):
+def test_postgres_dialect_in_use(pg_engine, pg_schema):
     assert pg_engine.dialect.name == "postgresql"
+    with pg_engine.connect() as conn:
+        assert conn.execute(text("SELECT current_schema()")).scalar() == pg_schema
 
 
 def test_crud_round_trip_on_postgres(pg_client):
@@ -69,11 +97,11 @@ def test_crud_round_trip_on_postgres(pg_client):
     assert pg_client.get("/tasks").json() == []
 
 
-def test_committed_data_visible_from_new_connection(pg_client):
+def test_committed_data_visible_from_new_connection(pg_client, pg_schema):
     """Data written through the API is committed to PostgreSQL, not held in memory."""
     pg_client.post("/tasks", json={"title": "Persist me"})
 
-    fresh_engine = create_engine(TEST_DATABASE_URL)
+    fresh_engine = _schema_engine(pg_schema)
     try:
         with sessionmaker(bind=fresh_engine)() as session:
             titles = session.scalars(select(Task.title)).all()

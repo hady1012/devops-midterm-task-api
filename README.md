@@ -73,8 +73,14 @@ curl -i http://127.0.0.1:8000/tasks
 
 Full end-to-end check (health, PostgreSQL row check, persistence after down/up):
 ```bash
-./scripts/compose_smoke_test.sh            # CLEANUP=1 also removes the volume afterwards
+./scripts/compose_smoke_test.sh
 ```
+Each run uses its own Compose project (`task-api-smoke-<run id>`), so it never touches your
+`task-api` stack or its `task-api_pgdata` volume, and at the end it removes only its own
+containers, network and volume (`CLEANUP=0` keeps them for inspection).
+
+`tests/test_postgres.py` runs every test in a temporary schema (`test_<random>`) and drops only
+that schema, so tables in the target database are never dropped.
 
 ## PostgreSQL tests
 `tests/test_postgres.py` runs only when `TEST_DATABASE_URL` is set (CI sets it with a PostgreSQL service):
