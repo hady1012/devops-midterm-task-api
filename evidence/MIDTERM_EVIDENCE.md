@@ -4,19 +4,25 @@ Verification date: 2026-11-30 (Asia/Jerusalem). Codex ran the checks listed belo
 
 ## E1 — Collaboration (partial)
 
-| PR | Author | Formal review | Merged by / commit | Successful CI |
+| PR | Author | Formal review | Merged (UTC) / by / commit | Successful CI |
 |---|---|---|---|---|
-| [1](https://github.com/hady1012/devops-midterm-task-api/pull/1) | hady1012 | None recorded | ghadiabuawad / d536737 | [PR](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46286447230), [main](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46288073398) |
-| [2](https://github.com/hady1012/devops-midterm-task-api/pull/2) | ghadiabuawad | None recorded | hady1012 / 354c721 | [PR](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46377934269), [main](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46378594725) |
-| [3](https://github.com/hady1012/devops-midterm-task-api/pull/3) | hady1012 | [Approved by ghadiabuawad](https://github.com/hady1012/devops-midterm-task-api/pull/3#pullrequestreview-6108736670) on 9bf62bf before merge | ghadiabuawad / b117361 | [PR](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46378916761), [main](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46379946282) |
+| [1](https://github.com/hady1012/devops-midterm-task-api/pull/1) | hady1012 | None recorded | 2026-11-29 17:10:07 / ghadiabuawad / d536737 | [PR](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46286447230), [main](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46288073398) |
+| [2](https://github.com/hady1012/devops-midterm-task-api/pull/2) | ghadiabuawad | None recorded | 2026-11-30 08:04:20 / hady1012 / 354c721 | [PR](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46377934269), [main](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46378594725) |
+| [3](https://github.com/hady1012/devops-midterm-task-api/pull/3) | hady1012 | [Approved by ghadiabuawad](https://github.com/hady1012/devops-midterm-task-api/pull/3#pullrequestreview-6108736670) on 9bf62bf before merge | 2026-11-30 08:14:11 / ghadiabuawad / b117361 | [PR](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46378916761), [main](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46379946282) |
+
+Review for PR 3: 2026-11-30 08:14:02 UTC. The E1 verification was a read-only GitHub audit. No corrective action was taken on the already merged PRs.
 
 PR 3 provides formal review evidence for its own changes. Formal review by hady1012 on a teammate-authored PR is still missing. Confirm with course staff how to satisfy the requirement.
 
 ## E2 — Test and lint evidence (PASS)
 
+Date: 2026-11-30. Responsible student account: hady1012. Operator: Codex. No failure or correction in this check.
+
 Fresh private-remote clone of main at b117361. Installed requirements-dev.txt into a new virtual environment. Ran python -m pytest -v against a disposable PostgreSQL 16 container, python -m ruff check ., and actionlint. Result: 13 passed, one Starlette test-client deprecation warning, zero lint findings, actionlint exit 0. See [test output](final-main-b117361-tests.txt) and the [main CI run](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46379946282).
 
 ## E3 and E4 — Hosted red-to-green experiments (PASS)
+
+Date: 2026-11-30. Responsible student account: hady1012. Operator: Codex. Each row identifies the actual failing step and the run that verified the correction.
 
 The experiments started from then-current main 354c721. The corrected branch trees match that base. Both PRs remain drafts.
 
@@ -29,14 +35,31 @@ The adjacent github-f1 and github-f2 files contain direct GitHub Actions metadat
 
 ## E5 — Image runtime and F3 (PASS)
 
-From the clean b117361 checkout, docker build -t task-api-final-review:43e6dba9c4 . used the tracked Dockerfile. An isolated F3 variant built with app.missing:app and exited with code 3. docker logs showed the Uvicorn import error. The tracked image returned HTTP 200 and ran under UID 10001 after restoring the correct runtime target. See [container output](final-main-b117361-containers.txt).
+Date: 2026-11-30. Responsible student account: hady1012. Operator: Codex.
+
+From the clean b117361 checkout, docker build -t task-api-final-review:43e6dba9c4 . used the tracked Dockerfile. An isolated F3 variant built with app.missing:app and exited with code 3. docker logs showed the Uvicorn import error. The tracked image used the correct app.main:app target. It was started with docker run on an allocated loopback port. GET /health returned HTTP 200 and docker exec id -u reported UID 10001. See [container output](final-main-b117361-containers.txt).
 
 ## E6 — PostgreSQL, durability, and F4 (PASS)
 
+Date: 2026-11-30. Responsible student account: hady1012. Operator: Codex.
+
 On the same checkout, docker compose config --quiet passed. An external image-tag override referenced the image built from the tracked Dockerfile and avoided replacing an existing local image tag. The db and API were healthy in an isolated project. POST and GET returned task 1. After down and up without volume removal, GET returned the same ID, title, and status, and psql found exactly one matching row. The named volume was preserved.
 
-An external override then changed the API database hostname to db-invalid. Compose logs showed a psycopg DNS resolution error. Removing the override restored db. POST created task 2 and GET returned both tasks. The final clone remained clean; the Compose and PostgreSQL test volumes were retained. See [container output](final-main-b117361-containers.txt).
+An external override then changed the API database hostname to db-invalid. docker compose logs api showed a psycopg DNS resolution error. Removing the override restored db. POST created task 2 and GET returned both tasks. The final clone remained clean; the Compose and PostgreSQL test volumes were retained. See [container output](final-main-b117361-containers.txt).
 
 ## Submission gates
 
 Authentic GitHub screenshots remain pending because the browser helper failed to start. Add captures of PR 3 review and merge, both red/green pairs, and the test/runtime results where required. Confirm course staff access to the private repository and resolve the E1 review gap. Create midterm-v2 only after required evidence, review, and green CI on the actual release main.
+
+## Screenshot capture checklist
+
+| Evidence | What to capture |
+|---|---|
+| E1 | PR 3 approval and merged-by events, and the corresponding pre-merge review and merge for any corrective teammate PR. PRs 1 and 2 can support merger evidence only. |
+| E2 | Terminal with the checkout path, pytest and Ruff commands and their observed summaries. |
+| E3 | The actual failing Pytest and Docker Build steps of the linked F1 and F2 runs. |
+| E4 | The successful jobs on each linked corrective commit. |
+| E5 | Terminal image build, F3 container exit/log, and corrected HTTP 200. |
+| E6 | Terminal Compose service health, F4 log and recovery, and identical task ID before and after restart. |
+
+Only the two student accounts were listed as collaborators on audit, and no invitations were pending. A staff GitHub account approved by the course is needed before verification of staff access. The checked student guide mentions Moodle for submission timing and requires repository access. The separate Moodle submission format remains unverified.
