@@ -68,9 +68,11 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'
           docker exec task-api-ci id -u | grep -qv '^0$'   # not running as root
-      - name: Container logs
+      - name: Container logs and cleanup (frees port 8000 for Compose)
         if: always()
-        run: docker logs task-api-ci || true
+        run: |
+          docker logs task-api-ci || true
+          docker rm -f task-api-ci || true
       - name: Validate compose file
         run: docker compose config --quiet
       - name: Compose test (API + PostgreSQL + persistence after down/up)
