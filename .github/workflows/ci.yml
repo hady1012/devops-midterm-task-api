@@ -31,6 +31,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Shell scripts keep LF endings in a Windows-style checkout
+        # Git for Windows defaults to core.autocrlf=true. Simulate that checkout and make
+        # sure *.sh files still have LF endings and parse; CRLF breaks bash ($'\r').
+        run: |
+          git clone --quiet --config core.autocrlf=true "file://$PWD" "$RUNNER_TEMP/crlf-checkout"
+          cd "$RUNNER_TEMP/crlf-checkout"
+          git ls-files --eol -- '*.sh'
+          scripts="$(git ls-files -- '*.sh')"
+          if grep -l $'\r' $scripts; then
+            echo "::error::Shell scripts above have CRLF line endings in an autocrlf=true checkout"
+            exit 1
+          fi
+          for f in $scripts; do bash -n "$f"; done
+          echo "OK: shell scripts keep LF endings and parse in a Windows-style checkout"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
