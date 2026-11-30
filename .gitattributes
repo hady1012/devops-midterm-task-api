@@ -1,0 +1,8 @@
+# Store text files with LF in the repository, whatever the contributor's
+# core.autocrlf setting is.
+* text=auto
+
+# Shell scripts must also be LF in the working tree, including on Windows
+# (Git for Windows defaults to core.autocrlf=true). With CRLF, bash fails:
+#   set: pipefail: invalid option name / $'\r': command not found
+*.sh text eol=lf
