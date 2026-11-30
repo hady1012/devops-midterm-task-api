@@ -63,3 +63,14 @@ Authentic GitHub screenshots remain pending because the browser helper failed to
 | E6 | Terminal Compose service health, F4 log and recovery, and identical task ID before and after restart. |
 
 Only the two student accounts were listed as collaborators on audit, and no invitations were pending. A staff GitHub account approved by the course is needed before verification of staff access. The checked student guide mentions Moodle for submission timing and requires repository access. The separate Moodle submission format remains unverified.
+
+## Final main verification and later merges
+
+Date: 2026-11-30 (Asia/Jerusalem). Responsible student account: hady1012. Operator: Codex. GitHub main: 0247ca7aa7b971b2a00ea02f237993b630129090. The [push CI run](https://github.com/hady1012/devops-midterm-task-api/actions/runs/46386936550) succeeded in both jobs.
+
+- E1 — [PR 6 approval](https://github.com/hady1012/devops-midterm-task-api/pull/6#pullrequestreview-6109184618) was submitted by ghadiabuawad at 08:52:41 UTC, followed by their merge at 08:52:43 UTC in f2240b0. [PR 7](https://github.com/hady1012/devops-midterm-task-api/pull/7) was authored by ghadiabuawad and merged by hady1012 at 09:02:59 UTC in 0247ca7. The GitHub PR API returned zero formal reviews, zero inline comments and zero conversation comments for PR 7. The user's review notes in chat are not a formal pre-merge GitHub review. E1 remains incomplete. PRs 1 and 2 retain their historical review gaps.
+- E2 — [Fresh-clone log](final-main-0247ca7-tests.txt): 13 tests passed with PostgreSQL 16, Ruff and actionlint passed, and the Windows-style checkout used LF. The pytest run retained one Starlette deprecation warning.
+- E3/E4 — Hosted red and green chains remain verified above. No experiment history changed.
+- E5/E6 — [Final clean-clone Compose log](final-main-0247ca7-compose.txt): tracked Dockerfile built, Compose configuration validated, both services became healthy, PostgreSQL contained the created row, and the API returned the same task after down/up. An external override changed only the image tag to isolate the validation. CLEANUP=0 preserved the test volume. The final stop used down without volume removal. The log contains the script's printed example removal command, which was not executed. F3 and F4 retain their original b117361 evidence. The tracked application, tests, Dockerfile, Compose and smoke script contents match that baseline.
+- Screenshots — [Exact manual captures](../docs/MANUAL_EVIDENCE_CAPTURES.md). The captures remain pending.
+- Acceptance gates — Confirm course staff's approved GitHub account and access to the private repo, and obtain the actual Moodle assignment instructions (submission type and contents). Resolve E1 with the instructor, complete captures, and integrate reviewed documentation before creating or pushing midterm-v2.

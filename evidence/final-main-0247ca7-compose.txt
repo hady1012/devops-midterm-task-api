@@ -1,0 +1,221 @@
+Checkout: 0247ca7aa7b971b2a00ea02f237993b630129090
+docker compose config --quiet: PASS
+CLEANUP=0 SKIP_BUILD=0 bash scripts/compose_smoke_test.sh
+
+==> Build and start stack (project: task-api-smoke-release-29ff18110d)
+ Image midterm-final-validation:release-29ff18110d Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 668B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 944B 0.2s done
+#2 DONE 1.2s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 ...
+
+#4 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.9s
+
+#5 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.1s done
+#5 CACHED
+
+#6 [internal] load metadata for docker.io/library/python:3.11-slim
+#6 ...
+
+#7 [auth] library/python:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/python:3.11-slim
+#6 DONE 0.9s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 383B 0.1s done
+#8 DONE 0.1s
+
+#9 [1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#9 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.1s done
+#9 DONE 0.1s
+
+#10 [internal] load build context
+#10 transferring context: 4.31kB 0.1s done
+#10 DONE 0.2s
+
+#11 [2/6] WORKDIR /app
+#11 CACHED
+
+#12 [3/6] COPY requirements.txt .
+#12 DONE 0.1s
+
+#13 [4/6] RUN python -m pip install -r requirements.txt
+#13 7.425 Collecting fastapi<1,>=0.115 (from -r requirements.txt (line 1))
+#13 7.775   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+#13 7.989 Collecting uvicorn<1,>=0.30 (from -r requirements.txt (line 2))
+#13 8.073   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#13 12.42 Collecting sqlalchemy<3,>=2.0 (from -r requirements.txt (line 3))
+#13 12.54   Downloading sqlalchemy-2.1.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#13 12.87 Collecting psycopg<4,>=3.2 (from psycopg[binary]<4,>=3.2->-r requirements.txt (line 4))
+#13 12.96   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#13 14.82 Collecting pydantic<3,>=2.8 (from -r requirements.txt (line 5))
+#13 14.91   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#13 15.06      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 1.3 MB/s eta 0:00:00
+#13 15.96 Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#13 16.06   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#13 16.48 Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#13 16.59   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#13 17.08 Collecting typing-extensions>=4.8.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#13 17.17   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#13 17.43 Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#13 17.53   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#13 17.72 Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#13 17.82   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#13 18.18 Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#13 18.27   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#13 18.84 Collecting click>=7.0 (from uvicorn<1,>=0.30->-r requirements.txt (line 2))
+#13 18.94   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#13 19.09 Collecting h11>=0.8 (from uvicorn<1,>=0.30->-r requirements.txt (line 2))
+#13 19.17   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#13 19.75 Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.8->-r requirements.txt (line 5))
+#13 19.83   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#13 27.32 Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.8->-r requirements.txt (line 5))
+#13 27.42   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#13 28.91 Collecting psycopg-binary==3.3.9 (from psycopg[binary]<4,>=3.2->-r requirements.txt (line 4))
+#13 29.04   Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#13 29.23 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi<1,>=0.115->-r requirements.txt (line 1))
+#13 29.30   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#13 29.51 Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+#13 29.60    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 159.5/159.5 kB 1.8 MB/s eta 0:00:00
+#13 29.68 Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#13 29.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.5/87.5 kB 7.7 MB/s eta 0:00:00
+#13 29.78 Downloading sqlalchemy-2.1.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+#13 30.51    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 6.5 MB/s eta 0:00:00
+#13 30.60 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#13 30.64    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 219.0/219.0 kB 5.6 MB/s eta 0:00:00
+#13 30.73 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#13 30.91    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 2.9 MB/s eta 0:00:00
+#13 31.01 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#13 31.77    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 3.0 MB/s eta 0:00:00
+#13 31.84 Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#13 32.66    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 4.9 MB/s eta 0:00:00
+#13 32.75 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#13 32.83 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#13 32.91 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#13 32.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 4.9 MB/s eta 0:00:00
+#13 33.03 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#13 33.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 8.1 MB/s eta 0:00:00
+#13 33.12 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#13 33.20 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#13 33.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 7.1 MB/s eta 0:00:00
+#13 33.30 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#13 33.31    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 8.7 MB/s eta 0:00:00
+#13 33.39 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#13 33.41    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 6.5 MB/s eta 0:00:00
+#13 33.49 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#13 33.57 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#13 33.58    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 11.1 MB/s eta 0:00:00
+#13 34.13 Installing collected packages: typing-extensions, psycopg-binary, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pydantic-core, psycopg, opentelemetry-api, anyio, starlette, pydantic, fastapi
+#13 45.76 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.165.0 h11-0.16.0 idna-3.20 opentelemetry-api-1.45.2 psycopg-3.3.9 psycopg-binary-3.3.9 pydantic-2.14.4 pydantic-core-2.50.5 sqlalchemy-2.1.9 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+#13 45.76 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#13 DONE 47.4s
+
+#14 [5/6] COPY app ./app
+#14 DONE 0.1s
+
+#15 [6/6] RUN useradd --create-home --uid 10001 appuser     && mkdir -p /app/data     && chown -R appuser:appuser /app
+#15 DONE 0.5s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 9.1s done
+#16 exporting manifest sha256:4810dc0289d10249d01d0f52a5f18d15ec6ff72f8d3a933ce96d33dceba2928b 0.0s done
+#16 exporting config sha256:cb170557de059fd16c22d6a0cb18dc9eaa9a8db6e38c934b924a6d8742f5281b 0.0s done
+#16 exporting attestation manifest sha256:f441d579788115f7213e0a3e75e03abc13d9af50c711f7e7d56f8b3c95b1b16f 0.1s done
+#16 exporting manifest list sha256:e773a4de145f09a85538d46b655a9736623d893a8029fdb874ecdaa4fe7c75dd
+#16 exporting manifest list sha256:e773a4de145f09a85538d46b655a9736623d893a8029fdb874ecdaa4fe7c75dd 0.0s done
+#16 naming to docker.io/library/midterm-final-validation:release-29ff18110d done
+#16 unpacking to docker.io/library/midterm-final-validation:release-29ff18110d
+#16 unpacking to docker.io/library/midterm-final-validation:release-29ff18110d 3.4s done
+#16 DONE 12.9s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.1s
+ Image midterm-final-validation:release-29ff18110d Built
+ Network task-api-smoke-release-29ff18110d_default Creating
+ Network task-api-smoke-release-29ff18110d_default Created
+ Volume task-api-smoke-release-29ff18110d_pgdata Creating
+ Volume task-api-smoke-release-29ff18110d_pgdata Created
+ Container task-api-smoke-release-29ff18110d-db-1 Creating
+ Container task-api-smoke-release-29ff18110d-db-1 Created
+ Container task-api-smoke-release-29ff18110d-api-1 Creating
+ Container task-api-smoke-release-29ff18110d-api-1 Created
+ Container task-api-smoke-release-29ff18110d-db-1 Starting
+ Container task-api-smoke-release-29ff18110d-db-1 Started
+ Container task-api-smoke-release-29ff18110d-db-1 Waiting
+ Container task-api-smoke-release-29ff18110d-db-1 Healthy
+ Container task-api-smoke-release-29ff18110d-api-1 Starting
+ Container task-api-smoke-release-29ff18110d-api-1 Started
+ Container task-api-smoke-release-29ff18110d-db-1 Waiting
+ Container task-api-smoke-release-29ff18110d-api-1 Waiting
+ Container task-api-smoke-release-29ff18110d-db-1 Healthy
+ Container task-api-smoke-release-29ff18110d-api-1 Healthy
+NAME                                      IMAGE                                         COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+task-api-smoke-release-29ff18110d-api-1   midterm-final-validation:release-29ff18110d   "python -m uvicorn a…"   api       21 seconds ago   Up 6 seconds (healthy)    0.0.0.0:65220->8000/tcp, [::]:65220->8000/tcp
+task-api-smoke-release-29ff18110d-db-1    postgres:16-alpine                            "docker-entrypoint.s…"   db        22 seconds ago   Up 18 seconds (healthy)   5432/tcp
+
+==> Check PostgreSQL healthcheck status
+db: healthy
+/run/postgresql:5432 - accepting connections
+
+==> Check API /health
+{"status":"ok"}
+
+==> Create task 'persistence-check-release-29ff18110d' through the API
+{"id":1,"title":"persistence-check-release-29ff18110d","status":"todo"}
+
+==> Confirm the row is stored in PostgreSQL (not SQLite)
+rows in postgres: 1
+
+==> docker compose down (volume kept)
+ Container task-api-smoke-release-29ff18110d-api-1 Stopping
+ Container task-api-smoke-release-29ff18110d-api-1 Stopped
+ Container task-api-smoke-release-29ff18110d-api-1 Removing
+ Container task-api-smoke-release-29ff18110d-api-1 Removed
+ Container task-api-smoke-release-29ff18110d-db-1 Stopping
+ Container task-api-smoke-release-29ff18110d-db-1 Stopped
+ Container task-api-smoke-release-29ff18110d-db-1 Removing
+ Container task-api-smoke-release-29ff18110d-db-1 Removed
+ Network task-api-smoke-release-29ff18110d_default Removing
+ Network task-api-smoke-release-29ff18110d_default Removed
+volume task-api-smoke-release-29ff18110d_pgdata still exists
+
+==> docker compose up again
+ Network task-api-smoke-release-29ff18110d_default Creating
+ Network task-api-smoke-release-29ff18110d_default Created
+ Container task-api-smoke-release-29ff18110d-db-1 Creating
+ Container task-api-smoke-release-29ff18110d-db-1 Created
+ Container task-api-smoke-release-29ff18110d-api-1 Creating
+ Container task-api-smoke-release-29ff18110d-api-1 Created
+ Container task-api-smoke-release-29ff18110d-db-1 Starting
+ Container task-api-smoke-release-29ff18110d-db-1 Started
+ Container task-api-smoke-release-29ff18110d-db-1 Waiting
+ Container task-api-smoke-release-29ff18110d-db-1 Healthy
+ Container task-api-smoke-release-29ff18110d-api-1 Starting
+ Container task-api-smoke-release-29ff18110d-api-1 Started
+ Container task-api-smoke-release-29ff18110d-db-1 Waiting
+ Container task-api-smoke-release-29ff18110d-api-1 Waiting
+ Container task-api-smoke-release-29ff18110d-db-1 Healthy
+ Container task-api-smoke-release-29ff18110d-api-1 Healthy
+
+==> Confirm task survived down/up
+[{"id":1,"title":"persistence-check-release-29ff18110d","status":"todo"}]
+
+==> PASS: Docker + PostgreSQL + persistence checks succeeded (project: task-api-smoke-release-29ff18110d)
+
+==> CLEANUP=0: kept project 'task-api-smoke-release-29ff18110d' (remove with: docker compose -p task-api-smoke-release-29ff18110d down -v)
+Retained volume: task-api-smoke-release-29ff18110d_pgdata

@@ -24,3 +24,7 @@ Scope: student guide for From Code to Green CI 2.0, supplied starter, and docs/A
 | M9 — Reproducibility and release | PARTIAL | Baseline b117361 passed from a fresh remote clone. The documentation PR requires review and integration, screenshots and review disposition remain open, and the final tagged revision must be rechecked. |
 
 See the [evidence index](../evidence/MIDTERM_EVIDENCE.md). No grade or release readiness is claimed.
+
+## Final main audit update
+
+Both CI jobs and local clean-clone tests and Compose persistence passed on 0247ca7. PR 6 was formally reviewed and merged in the same direction as PR 3. PR 7 was independently merged in the opposite direction, with no formal pre-merge review recorded. Collaboration remains partial. The screenshots, course-staff access, Moodle format and final tag remain blocked. See the final main verification section of the evidence index.

@@ -1,0 +1,37 @@
+Repository path: C:\Users\user\AppData\Local\Temp\midterm-0247ca7-38185b79f0ea46de83657f03731107db
+0247ca7aa7b971b2a00ea02f237993b630129090
+python -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\AppData\Local\Temp\midterm-0247ca7-38185b79f0ea46de83657f03731107db\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\user\AppData\Local\Temp\midterm-0247ca7-38185b79f0ea46de83657f03731107db
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_postgres.py::test_postgres_dialect_in_use PASSED              [  7%]
+tests/test_postgres.py::test_crud_round_trip_on_postgres PASSED          [ 15%]
+tests/test_postgres.py::test_committed_data_visible_from_new_connection PASSED [ 23%]
+tests/test_postgres.py::test_rejects_invalid_status_on_postgres PASSED   [ 30%]
+tests/test_smoke.py::test_health PASSED                                  [ 38%]
+tests/test_smoke.py::test_initial_tasks_empty PASSED                     [ 46%]
+tests/test_tasks_api.py::test_create_task_starts_as_todo PASSED          [ 53%]
+tests/test_tasks_api.py::test_rejects_invalid_title[] PASSED             [ 61%]
+tests/test_tasks_api.py::test_rejects_invalid_title[title1] PASSED       [ 69%]
+tests/test_tasks_api.py::test_updates_task_status PASSED                 [ 76%]
+tests/test_tasks_api.py::test_patch_unknown_task_returns_404 PASSED      [ 84%]
+tests/test_tasks_api.py::test_delete_task_removes_only_the_target_and_returns_empty_body PASSED [ 92%]
+tests/test_tasks_api.py::test_delete_unknown_task_returns_404_without_removing_existing_task PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\user\AppData\Local\Temp\midterm-0247ca7-38185b79f0ea46de83657f03731107db\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 13 passed, 1 warning in 2.34s ========================
+python -m ruff check .
+All checks passed!
+PASS actionlint
+i/lf    w/lf    attr/text eol=lf      	scripts/compose_smoke_test.sh
