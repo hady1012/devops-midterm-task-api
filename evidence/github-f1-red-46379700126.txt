@@ -1,0 +1,6 @@
+build-and-test	Pytest (SQLite + PostgreSQL)	2026-11-30T08:12:57.0234579Z E       AssertionError: assert 'done' == 'todo'
+build-and-test	Pytest (SQLite + PostgreSQL)	2026-11-30T08:12:57.0241193Z E       AssertionError: assert 'done' == 'todo'
+build-and-test	Pytest (SQLite + PostgreSQL)	2026-11-30T08:12:57.0247068Z E       AssertionError: assert 'done' == 'todo'
+build-and-test	Pytest (SQLite + PostgreSQL)	2026-11-30T08:12:57.0253340Z FAILED tests/test_postgres.py::test_crud_round_trip_on_postgres - AssertionError: assert 'done' == 'todo'
+build-and-test	Pytest (SQLite + PostgreSQL)	2026-11-30T08:12:57.0254949Z FAILED tests/test_postgres.py::test_rejects_invalid_status_on_postgres - AssertionError: assert 'done' == 'todo'
+build-and-test	Pytest (SQLite + PostgreSQL)	2026-11-30T08:12:57.0256532Z FAILED tests/test_tasks_api.py::test_create_task_starts_as_todo - AssertionError: assert 'done' == 'todo'

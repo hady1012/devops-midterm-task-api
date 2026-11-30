@@ -1,6 +1,6 @@
-# Task API — uniform course starter (v1)
+# Task API — DevOps Midterm 2.0
 
-This is the **starting point**, not a complete midterm solution. Work in pairs; preserve commit/PR evidence.
+FastAPI task management with local SQLite, PostgreSQL in Compose, and automated verification in GitHub Actions.
 
 ## Prerequisites
 Python 3.11+; Git; Ubuntu on WSL2 or Linux; Docker for later assignment steps.
@@ -8,7 +8,8 @@ Run all shell commands from the project root in Ubuntu; use VS Code for editing.
 
 ## First run (Ubuntu terminal)
 ```bash
-cd task-api-starter
+git clone https://github.com/hady1012/devops-midterm-task-api.git
+cd devops-midterm-task-api
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
@@ -24,12 +25,12 @@ python -m app.seed
 ```
 Seed is idempotent based on title; repeats do not add duplicates.
 
-## Test / lint (baseline only)
+## Tests and lint
 ```bash
 python -m pytest -v
 python -m ruff check .
 ```
-There are only **two smoke tests**. You must add >=4 meaningful tests for M3.
+Without TEST_DATABASE_URL, the nine SQLite cases run and the four PostgreSQL cases are skipped. CI runs all 13 cases.
 
 ## API examples (server must be running)
 ```bash
@@ -42,7 +43,7 @@ curl -i -X DELETE http://127.0.0.1:8000/tasks/1
 `PATCH` and `DELETE` on id 1 work only if id 1 exists. Check IDs via GET /tasks.
 
 ## PostgreSQL option
-You must run a PostgreSQL service **separately** (later via Compose in the assignment).
+You must run a PostgreSQL service before using the PostgreSQL URL.
 Set `DATABASE_URL` in Ubuntu shell before starting app:
 ```bash
 export DATABASE_URL='postgresql+psycopg://taskuser:YOUR_PASSWORD@localhost:5432/taskdb'
@@ -73,11 +74,9 @@ curl -i http://127.0.0.1:8000/tasks
 
 Full end-to-end check (health, PostgreSQL row check, persistence after down/up):
 ```bash
-./scripts/compose_smoke_test.sh
+CLEANUP=0 bash scripts/compose_smoke_test.sh
 ```
-Each run uses its own Compose project (`task-api-smoke-<run id>`), so it never touches your
-`task-api` stack or its `task-api_pgdata` volume, and at the end it removes only its own
-containers, network and volume (`CLEANUP=0` keeps them for inspection).
+The smoke test defaults to a unique Compose project. Keep CLEANUP=0 to retain the volume, then run docker compose -p <printed-project> down to stop that isolated stack. If setting SMOKE_RUN_ID, choose an unused value. Export API_PORT before running the smoke test if the default port is busy.
 
 `tests/test_postgres.py` runs every test in a temporary schema (`test_<random>`) and drops only
 that schema, so tables in the target database are never dropped.
@@ -101,4 +100,4 @@ TEST_DATABASE_URL='postgresql+psycopg://taskuser:PASSWORD@localhost:5432/taskdb'
 - PostgreSQL connection refused: DB server not running/URL/host/port incorrect; SQLite works without PostgreSQL.
 - `404` on update/delete: ID does not exist; create a task first.
 
-Refer to `docs/API_SPEC.md` and `evidence/MIDTERM_EVIDENCE.md`.
+See the [API contract](docs/API_SPEC.md), [engineering decisions](docs/ENGINEERING_DECISIONS.md), [evidence index](evidence/MIDTERM_EVIDENCE.md), and [rubric audit](docs/RUBRIC_AUDIT.md).
