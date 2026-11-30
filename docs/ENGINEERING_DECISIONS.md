@@ -1,0 +1,11 @@
+# Engineering decisions
+
+| Topic | Goal and choice | Reason and risk | Verification and practice |
+|---|---|---|---|
+| Git review | Send changes through a PR and use a different student as reviewer and merger. | Independent review catches mistakes and leaves an audit trail. PRs 1 and 2 have distinct merging accounts but lack formal review records. | E1 records the exact state, including PR 3's approval and merge. Verify the latest reviewed SHA and CI before integrating. |
+| Testing | Use temporary SQLite and real PostgreSQL tests with a unique per-test schema. | The API contract is checked without dropping tables in a developer schema. | E2 and F1 cover contract assertions, isolation and regression detection. |
+| CI | Run Ruff and pytest before building and running Docker, then verify Compose. | Build-time, runtime and database failures require different checks. | E3/E4 capture F1 and F2 failures and their corrections. CI uses read-only repository token permissions. |
+| Dockerfile | Install requirements before copying application code and run Uvicorn as an unprivileged user. | Layer caching avoids unnecessary dependency installs. Runtime needs a writable SQLite directory and a reachable health endpoint. | F2 checks dependency order. F3 checks the startup target, runtime UID and HTTP health. |
+| Docker Compose | Use service DNS for db, gate API startup on database readiness, and isolate smoke projects. | Containers have their own loopback interfaces. Service readiness and API uptime are distinct. | E6 and F4 exercise database connectivity, recovery and the isolated project. |
+| PostgreSQL | Use PostgreSQL 16 and psycopg in Compose. Use an untracked local password and avoid treating defaults as production credentials. | The teaching application creates tables on startup. Its liveness endpoint does not probe ongoing database connectivity. | Verify a task through both the API and psql. Keep PostgreSQL off published host ports. |
+| Named volumes | Mount pgdata at the PostgreSQL data directory and keep it across Compose recreation. | A container filesystem is tied to a container lifecycle. An explicit volume allows data to survive down and up. | Compare the same task ID, title and status after recreation, and verify the SQL row and retained volume. |

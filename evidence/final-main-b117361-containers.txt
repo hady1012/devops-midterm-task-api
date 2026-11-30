@@ -1,0 +1,13 @@
+Clean remote checkout: b1173615794cc3ebdfe3b6fc55e6e8aae7c4c07e
+PASS Docker build from tracked Dockerfile: task-api-final-review:43e6dba9c4
+F3 failure: 3 ERROR:    Error loading ASGI app. Could not import module "app.missing".
+F3 recovery: /health (200, {'status': 'ok'}); UID 10001
+NAME                             IMAGE                              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+midterm-final-43e6dba9c4-api-1   task-api-final-review:43e6dba9c4   "python -m uvicorn a�"   api       13 seconds ago   Up 6 seconds (healthy)    0.0.0.0:55387->8000/tcp, [::]:55387->8000/tcp
+midterm-final-43e6dba9c4-db-1    postgres:16-alpine                 "docker-entrypoint.s�"   db        13 seconds ago   Up 12 seconds (healthy)   5432/tcp
+Before down: {"id": 1, "title": "Final main persistence", "status": "todo"}; volume midterm-final-43e6dba9c4_pgdata 2026-11-30T08:24:38Z
+After down/up: {"id": 1, "title": "Final main persistence", "status": "todo"}; PostgreSQL row count=1
+F4 failure: api-1  | psycopg.OperationalError: failed to resolve host 'db-invalid': [Errno -5] No address associated with hostname
+F4 recovery: {"id": 2, "title": "F4 recovered", "status": "todo"}; both tasks returned by GET
+Preserved named volume: midterm-final-43e6dba9c4_pgdata
+PASS F3/F4 and persistence; remote clone still clean

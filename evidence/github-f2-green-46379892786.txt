@@ -1,0 +1,2 @@
+build-and-test	Pytest (SQLite + PostgreSQL)	2026-11-30T08:14:22.7797648Z ======================== 11 passed, 1 warning in 0.51s =========================
+docker	Compose test (API + PostgreSQL + persistence after down/up)	2026-11-30T08:15:23.4581237Z ==> PASS: Docker + PostgreSQL + persistence checks succeeded (project: task-api-smoke-1796026493-3162)
