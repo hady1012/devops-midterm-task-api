@@ -49,7 +49,7 @@ An external override then changed the API database hostname to db-invalid. docke
 
 ## Submission gates
 
-Authentic GitHub screenshots remain pending because the browser helper failed to start. Add captures of PR 3 review and merge, both red/green pairs, and the test/runtime results where required. Confirm course staff access to the private repository and resolve the E1 review gap. Create midterm-v2 only after required evidence, review, and green CI on the actual release main.
+Authentic GitHub captures are indexed below, including the hosted red/green pairs and saved terminal output. Confirm course staff access to the private repository and resolve the E1 review gap. Create midterm-v2 only after required evidence, review, and green CI on the actual release main.
 
 ## Screenshot capture checklist
 
@@ -72,5 +72,22 @@ Date: 2026-11-30 (Asia/Jerusalem). Responsible student account: hady1012. Operat
 - E2 — [Fresh-clone log](final-main-0247ca7-tests.txt): 13 tests passed with PostgreSQL 16, Ruff and actionlint passed, and the Windows-style checkout used LF. The pytest run retained one Starlette deprecation warning.
 - E3/E4 — Hosted red and green chains remain verified above. No experiment history changed.
 - E5/E6 — [Final clean-clone Compose log](final-main-0247ca7-compose.txt): tracked Dockerfile built, Compose configuration validated, both services became healthy, PostgreSQL contained the created row, and the API returned the same task after down/up. An external override changed only the image tag to isolate the validation. CLEANUP=0 preserved the test volume. The final stop used down without volume removal. The log contains the script's printed example removal command, which was not executed. F3 and F4 retain their original b117361 evidence. The tracked application, tests, Dockerfile, Compose and smoke script contents match that baseline.
-- Screenshots — [Exact manual captures](../docs/MANUAL_EVIDENCE_CAPTURES.md). The captures remain pending.
-- Acceptance gates — Confirm course staff's approved GitHub account and access to the private repo, and obtain the actual Moodle assignment instructions (submission type and contents). Resolve E1 with the instructor, complete captures, and integrate reviewed documentation before creating or pushing midterm-v2.
+- Screenshots — [Exact manual captures](../docs/MANUAL_EVIDENCE_CAPTURES.md). The captures are indexed below.
+- Acceptance gates — Confirm course staff's approved GitHub account and access to the private repo, and obtain the actual Moodle assignment instructions (submission type and contents). Resolve E1 with the instructor, integrate reviewed documentation before creating or pushing midterm-v2.
+
+
+## Authentic screenshot index
+
+Captured on 2026-11-30 from the signed-in GitHub in-app browser. E2, E5 and E6 are screenshots of the original terminal logs rendered on GitHub. The underlying runs and checkout SHAs remain identified in the logs.
+
+| Evidence | Captures |
+|---|---|
+| E1 | [PR 3 approval and merge](screenshots/E1_PR3_review_merge.jpg), [PR 6 approval and merge](screenshots/E1_PR6_review_merge.jpg), [PR 7 merge only](screenshots/E1_PR7_merge.jpg), [PR 8 approval and merge](screenshots/E1_PR8_review_merge.jpg). GitHub shows no formal pre-merge review for PR 7. |
+| E2 | [Pytest and Ruff saved terminal output](screenshots/E2_final_tests_ruff.jpg). |
+| E3 | [F1 failed job](screenshots/E3_F1_red.jpg), [F1 assertion and summary](screenshots/E3_F1_error_detail.jpg), [F2 failed job](screenshots/E3_F2_red.jpg), [F2 missing requirements.txt](screenshots/E3_F2_error_detail.jpg). |
+| E4 | [F1 passing correction](screenshots/E4_F1_green.jpg), [F2 passing correction](screenshots/E4_F2_green.jpg). |
+| E5 | [Docker build, F3 failure and HTTP 200 recovery](screenshots/E5_F3_runtime.jpg). |
+| E6 | [F4 connection failure and recovery](screenshots/E6_F4_recovery.jpg), [Compose health and retained task](screenshots/E6_final_persistence.jpg). |
+| Main CI | [Both jobs green on 195f9e9](screenshots/FINAL_main_195f9e9_ci.jpg). |
+
+[PR 8 approval](https://github.com/hady1012/devops-midterm-task-api/pull/8#pullrequestreview-6118818577) and merge provide the same direction of formal review as PRs 3 and 6. The reciprocal E1 gap, staff access and final release tag remain open.
