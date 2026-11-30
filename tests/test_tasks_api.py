@@ -32,3 +32,27 @@ def test_patch_unknown_task_returns_404(client):
     response = client.patch("/tasks/999", json={"status": "done"})
     assert response.status_code == 404
     assert response.json() == {"detail": "Task not found"}
+
+
+def test_delete_task_removes_only_the_target_and_returns_empty_body(client):
+    first = client.post("/tasks", json={"title": "Delete this task"})
+    second = client.post("/tasks", json={"title": "Keep this task"})
+    assert first.status_code == second.status_code == 201
+    first_task, second_task = first.json(), second.json()
+    assert client.get("/tasks").json() == [first_task, second_task]
+
+    response = client.delete(f"/tasks/{first_task['id']}")
+    assert response.status_code == 204
+    assert response.content == b""
+    assert client.get("/tasks").json() == [second_task]
+
+
+def test_delete_unknown_task_returns_404_without_removing_existing_task(client):
+    created = client.post("/tasks", json={"title": "Keep existing task"})
+    assert created.status_code == 201
+    task = created.json()
+
+    response = client.delete(f"/tasks/{task['id'] + 1}")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Task not found"}
+    assert client.get("/tasks").json() == [task]
