@@ -50,8 +50,49 @@ python -m uvicorn app.main:app --reload
 ```
 Host `localhost` is suitable when PostgreSQL is accessible at that address from the running process. **Inside an API Compose container, use the PostgreSQL service name** (e.g., `db`) as the host; `localhost` points back to the API container. Never commit credentials or `.env`.
 
-## Assignment work deliberately NOT provided
-No Dockerfile, no `compose.yaml`, no GitHub Actions workflow, and no completed PR/review history. Students create these and document E1–E6.
+## Docker
+Build and run the API image alone (uses SQLite inside the container):
+```bash
+docker build -t task-api:local .
+docker run --rm -p 8000:8000 task-api:local
+curl -i http://127.0.0.1:8000/health
+```
+The image runs as a non-root user and has a `HEALTHCHECK` on `/health`.
+
+## Docker Compose (API + PostgreSQL)
+```bash
+cp .env.example .env        # then change POSTGRES_PASSWORD
+docker compose up -d --build --wait
+docker compose ps           # db and api should be "healthy"
+curl -i http://127.0.0.1:8000/tasks
+```
+- `db` (PostgreSQL 16) has a `pg_isready` healthcheck; `api` starts only after `db` is healthy.
+- Inside Compose the API connects to host `db` (the service name), not `localhost`.
+- Data lives in the named volume `pgdata` (`task-api_pgdata`), so it survives
+  `docker compose down` + `up`. Only `docker compose down -v` deletes it.
+
+Full end-to-end check (health, PostgreSQL row check, persistence after down/up):
+```bash
+./scripts/compose_smoke_test.sh
+```
+Each run uses its own Compose project (`task-api-smoke-<run id>`), so it never touches your
+`task-api` stack or its `task-api_pgdata` volume, and at the end it removes only its own
+containers, network and volume (`CLEANUP=0` keeps them for inspection).
+
+`tests/test_postgres.py` runs every test in a temporary schema (`test_<random>`) and drops only
+that schema, so tables in the target database are never dropped.
+
+## PostgreSQL tests
+`tests/test_postgres.py` runs only when `TEST_DATABASE_URL` is set (CI sets it with a PostgreSQL service):
+```bash
+TEST_DATABASE_URL='postgresql+psycopg://taskuser:PASSWORD@localhost:5432/taskdb' python -m pytest -v
+```
+
+## CI
+`.github/workflows/ci.yml` runs on PRs and pushes to `main`:
+1. `build-and-test`: Ruff + Pytest (SQLite and PostgreSQL service container).
+2. `docker`: Docker build, run container and check `/health` + non-root, validate
+   `compose.yaml`, then run `scripts/compose_smoke_test.sh`.
 
 ## Common problems
 - `ModuleNotFoundError`: activate venv, install requirements, run from project root.
