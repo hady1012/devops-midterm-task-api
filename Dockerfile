@@ -9,8 +9,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # Install runtime dependencies first so this layer is cached between code changes.
-RUN python -m pip install -r requirements.txt
 COPY requirements.txt .
+RUN python -m pip install -r requirements.txt
 
 COPY app ./app
 
